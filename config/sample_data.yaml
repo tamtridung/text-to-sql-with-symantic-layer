@@ -1,0 +1,35 @@
+# Sample Data Configuration
+# Used by the sample data generation and DuckDB adapter
+
+# Default dataset configuration
+default_dataset:
+  name: "default"
+  path: "data/default"
+  description: "Default e-commerce demo dataset (~1,000 records)"
+  
+# DuckDB settings
+duckdb:
+  memory_limit: "1GB"
+  threads: 4
+  enable_object_cache: true
+  
+# Query execution settings
+query:
+  timeout_seconds: 30
+  max_result_rows: 10000
+  
+# Sample data generation defaults
+generation:
+  seed: 42
+  num_customers: 200
+  num_products: 100
+  num_orders: 400
+  num_regions: 10
+  date_range:
+    start: "2024-01-01"
+    end: "2025-12-31"
+  
+# Schema configuration
+schema:
+  version: "1.0.0"
+  path: "data/schemas/v1.0.0.json"

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "natural_language": "Show me total revenue for Q4 2024",
+    "sql": "SELECT SUM(net_revenue) as total_revenue FROM bookings WHERE EXTRACT(QUARTER FROM booking_date) = 4 AND EXTRACT(YEAR FROM booking_date) = 2024",
+    "explanation": "Simple aggregation with time period filter",
+    "tables": ["bookings"],
+    "metrics": ["revenue"],
+    "filters": ["Q4 2024"]
+  },
+  {
+    "id": 2,
+    "natural_language": "How many bookings did we have in USNC last quarter?",
+    "sql": "SELECT COUNT(booking_id) as booking_count FROM bookings WHERE region_id IN (1, 2) AND EXTRACT(QUARTER FROM booking_date) = EXTRACT(QUARTER FROM CURRENT_DATE - INTERVAL '3 months') AND EXTRACT(YEAR FROM booking_date) = EXTRACT(YEAR FROM CURRENT_DATE - INTERVAL '3 months')",
+    "explanation": "Count aggregation with business term mapping (USNC) and relative time period",
+    "tables": ["bookings"],
+    "metrics": ["bookings"],
+    "filters": ["USNC", "last quarter"]
+  },
+  {
+    "id": 3,
+    "natural_language": "Show GBV by region for 2024",
+    "sql": "SELECT r.region_name, SUM(b.gross_booking_value) as total_gbv FROM bookings b JOIN regions r ON b.region_id = r.region_id WHERE EXTRACT(YEAR FROM b.booking_date) = 2024 GROUP BY r.region_name ORDER BY total_gbv DESC",
+    "explanation": "Aggregation with GROUP BY, JOIN, and business metric (GBV)",
+    "tables": ["bookings", "regions"],
+    "metrics": ["GBV"],
+    "filters": ["2024"]
+  },
+  {
+    "id": 4,
+    "natural_language": "Compare Q4 2024 revenue to Q4 2023",
+    "sql": "SELECT EXTRACT(YEAR FROM booking_date) as year, SUM(net_revenue) as total_revenue FROM bookings WHERE (EXTRACT(QUARTER FROM booking_date) = 4 AND EXTRACT(YEAR FROM booking_date) = 2024) OR (EXTRACT(QUARTER FROM booking_date) = 4 AND EXTRACT(YEAR FROM booking_date) = 2023) GROUP BY EXTRACT(YEAR FROM booking_date) ORDER BY year",
+    "explanation": "Year-over-year comparison with multiple time periods",
+    "tables": ["bookings"],
+    "metrics": ["revenue"],
+    "filters": ["Q4 2024", "Q4 2023"]
+  },
+  {
+    "id": 5,
+    "natural_language": "What's the average fare for UberX trips in APAC?",
+    "sql": "SELECT AVG(fare_amount) as average_fare FROM trips WHERE product_type = 'UberX' AND region_id IN (6, 7)",
+    "explanation": "Average aggregation with multiple filters (product type and region)",
+    "tables": ["trips"],
+    "metrics": ["average_fare"],
+    "filters": ["UberX", "APAC"]
+  }
+]

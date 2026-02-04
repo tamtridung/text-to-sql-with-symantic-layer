@@ -1,0 +1,244 @@
+Uber đã ứng dụng AI như thế nào? Tưởng
+tượng bạn là  Thanh, một nhân
+viên tại Uber xếp yêu cầu báo cáo chỉ số
+GR Booking quý 4 trước 11:00 trưa. Nghe
+thì đơn giản nhỉ, chỉ cần một câu SQL là
+xong. Nhưng thực tế là cơn ác mộng.
+Thanh phải mở Presto rồi nhảy 
+sang IBM Planning Analystic, đào s
+Oracle EPM rồi mò vào Google Doc để tìm
+ra cái bảng dữ liệu đó nó nằm ở đâu. Sau
+đó là gì? viết SQL 
+5 đến bảy bảng sửa lỗi cứ pháp và cầu
+nguyện rằng mình không quên một điều
+kiện we quan trọng nào đó.
+Uber  nhận ra đây không phải là
+cách vận hành của một công ty công nghệ
+hàng đầu. Họ cần có thứ gì đó nhanh hơn
+và chính xác  hơn. Khi cần
+quyết định dựa trên số liệu, họ sẽ không
+thể đợi chờ vài tiếng đồng hồ để lấy
+data và thậm  chí là rất dễ sai
+sót như vậy. Và họ tự tay xây dựng
+Finch, một AI agent tích hợp thẳng vào
+Slack. Thanh hỏi tiếng Anh, 
+Finch giả về số liệu. Nhiều anh em sẽ
+cười dễ mà. Nối ch database là xong chứ
+ gì? Không hề. Đó là suy nghĩ
+sai lầm phổ biến. Trong video này sẽ
+cùng bạn đào sâu vào quá trình Uber xây
+dựng con AI mang tên  Finch và
+học hỏi kiến trúc cực kỳ tinh vi đằng
+sau nó nhé.
+Phần một giải pháp sơ  khai.
+Giờ chúng ta trong vai một anh dep bị
+giao phải xây dựng lên con AI đó nhé.
+ Đầu tiên cách đơn giản nhất là
+chúng ta lấy kiến trúc các bảng của
+database nhồi vào câu lệnh và bảo LM
+dịch câu hỏi này sang SQL. Ngay lập tức
+hệ thống sập nguồn vì hai lý do. Thứ
+nhất, datale  của Uber có hàng
+nghìn bảng chat GPT sẽ không thể nào
+chứa cho nổi. Thứ hai, quan trọng hơn sự
+lệch pha ngôn ngữ. Chat GPT chưa hiểu rõ
+nghiệp vụ thuật ngữ tại Uber.
+Nếu hỏi giá trị GPS của USNC con AI ngây
+ngôi query
+kết quả là sẽ trả về là không vì trong
+database không có cry nào tên là USNC.
+Đó là thuật ngữ viết tắt của US and
+Canada được lưu dưới dạng cụ thể.
+Và anh em nhận ra là LM bị ảo giác vì
+không hiểu nghiệp vụ tại doanh nghiệp.
+Phần  hai, làm cho AI hiểu
+nghiệp vụ. Để khắc phục, anh em sẽ không
+nhổ nhét để bắt AI đoán mà chúng ta sẽ
+xây dựng một cơ chế tra cứu trước viết
+SQL sau.
+Chúng ta sẽ dùng Open Search để lưu chữ
+toàn bộ metadata,  tên bảng,
+tên cột và quan trọng nhất là lưu trữ
+các biệt danh cho cả tên cột. Các khái
+niệm theo nghiệp vụ của dự án và quy
+trình mới của con AI  sẽ như
+sau. Bước một, nhận câu hỏi USNC. Bước
+hai, dùng thuật toán FJ 
+maching tra cứu cho Open Search. Tìm
+thấy USNC có nghĩa là reason ID là một
+hoặc hai. Bước cuối, lúc này mới đưa
+thông tin đã được đính kèm thông
+ tin tra cứu được và câu lệnh
+cho AI tạo SQL. Bài học 1, đừng bắt AI
+đoán, hãy cung  cấp thông tin
+chính xác.
+Anh em bắt đầu đưa giải pháp và ứng dụng
+thì nhận ra một sự thật phũ phàng là kho
+dữ  liệu thực tế rất hỗn độn để
+lấy một chỉ số đôi khi phải roi đến 10
+15 bảng. Quá phức tạp để AI tạo ra một
+câu SQL  chính xác. Khi elm
+viết sai một câu ro phức tạp như vậy,
+database trả về lỗi.  Nhưng vì
+câu query quá rắc rối, LM không biết lỗi
+nằm ở bảng nào để sửa. Đơn giản thôi
+nhỉ, hãy  tin gọn các bảng lại.
+Phần ba, sắp xếp kho dữ liệu. Thay vì
+dạy AI cách join 10 bảng, chúng ta làm
+phẳng dữ liệu. Chúng ta sẽ tin gọi lại
+các bảng được tổng hợp sẵn phù hợp, các
+ mertrick liên quan được gom
+vào một bảng duy nhất. Sơ đồ các bảng
+trở nên cực kỳ đơn giản và có thể dễ
+dàng quản lý quyền truy cập của dữ liệu
+để xem ai mới được xem dữ liệu 
+này và ai được xem dữ liệu kia. Và bạn
+tích hợp thêm tính năng tự sửa lỗi cho
+con AI. Khi con AI của bạn viết query
+nếu chạy có lỗi, ví dụ cột GPS không tồn
+tại,
+LM có thể đọc hiểu và tự viết lại query
+rồi  chạy lại chính xác mà
+không cần con người can thiệp.
+Bài học hai, đơn giản hóa data model là
+chìa khóa để tăng độ chính xác cho SQL
+A. Giờ đây con AI đang chạy khá ngon
+nhưng cả ngày nó lại càng cần đảm nhận
+các nhiệm vụ khác nhau như nếu data trả
+về nhiều thì cần tạo file Excel để người
+dùng xem chi tiết, cần có  tính
+năng vẽ biểu đồ cho data để người dùng
+xem trực quan. Con AI của anh em bắt đầu
+phình to và giải pháp dễ dàng nghĩ đến
+đó chính là chia nhỏ ra.
+Phần  ba, áp dụng kiến trúc
+multiagent.
+Chúng ta bắt đầu áp dụng mô hình
+supervisor. Hệ  thống được chia
+thành các agent chuyên biệt. Mỗi agent
+đảm nhiệm một nhiệm vụ riêng. Supervisor
+agent  đóng vai trò như người
+chia bài. Nhận request, xác định nhiệm
+vụ nên đưa cho agent nào xử lý. Nếu cần
+thông tin từ database gọi SQL Writer.
+Nếu cần  giải thích về tài liệu
+gọi Doc Reader Agent. SQL Writer Agent,
+một chuyên gia về SQL. Prom của nó chỉ
+tập trung vào cú pháp SQL và metadata.
+Document Reader Agent, chuyên gia đọc
+tài liệu dự  án.
+Cách chia nhỏ này giúp mỗi A hoạt động
+cực kỳ hiệu quả trong phạm vi của nó, dễ
+debug và dễ nâng cấp. Có vẻ ngon nghẻ
+rồi đó. Nhưng anh em nhận ra là mỗi
+model AI phát triển từng ngày. 
+Nay Open AI ngon nhất nhưng mai J Mini 3
+ra mắt lại ngon hơn. Và đôi khi một số
+con AN cần gọi các model AI nội bộ để
+bảo mật dữ liệu.
+Thing như bạn đã nghĩ ra cách tạo một
+ cổng kết nối chung cho các
+model AI khác nhau và nó có tên là
+Generative AI getway.
+ Phần ba, linh hoạt trong việc
+chọn model. Chúng ta sẽ xây dựng một
+cổng chung cho các model AI gọi là gen
+AI gateway. Hôm nay dùng model A, ngày
+mai dùng model B ra mắt ngon hơn, rẻ
+hơn. Chúng ta chỉ cần đổi cấu hình ở
+gateway. Toàn bộ code logic của con AI
+mà chúng ta làm không cần sửa một dòng
+nào. Cuối cùng làm sao sếp dám tin và số
+liệu AI tạo ra? Dễ thôi nhỉ? Chỉ cần có
+người kiểm duyệt lại là được.
+Phần bốn chiếc nút quyền lực trên giao
+diện. Bạn có thể nhận ra là đụng đến
+tiền n thì không tin ai 100% được. Họ sẽ
+thêm nút yêu cầu kiểm tra lại trên giao
+diện. Các sếp lớn khi nhận số liệu nếu
+thấy nghi ngờ sẽ bấm nút này. Toàn bộ
+lịch sử xử lý, đoạn hội thoại, câu hỏi
+query đã chạy và kết quả AI sẽ được gửi
+cho một đội data analyst  xịn
+để kiểm tra lại để đảm bảo dữ liệu được
+lấy một cách chính xác nhất. Không chỉ
+vậy,  bạn còn xây dựng ra quym
+thử cực chặt chẽ cho con AI.
+Đầu tiên là Unit Test.  Với SQL
+writer Aent, họ dùng kỹ thuật Golden
+Query. Vì cùng một kết quả có thể có 10
+cách viết SQL khác nhau  nên
+chúng ta không so sánh code mà so sánh
+kết quả thực thi. Nếu kết quả của AI
+khớp với kết quả của câu query mẫu thì
+sẽ đạt yêu cầu. Thứ hai, test độ
+ thông minh của thằng sếp.
+Supervisor Asian. Họ stress test bằng
+các câu hỏi cực kỳ mơ hồ. Mục 
+tiêu là để xem khi không rõ contex.
+Supervisor có biết hỏi là user không?
+hay lại nhắm mắt chuyển lệnh bậy bạ cho
+các con và thứ ba là đảm bảo các version
+mới chạy  chính xác để chống
+cải lùi. Giả sử hiện tại phiên bản model
+V1 là  một loại các query trong
+quá khứ chạy qua và quá trình kiểm thử
+báo đạt. Nhưng khi phát triển lên model
+V2 hoặc sửa prom, các bài test cũ lại
+cần chạy lại từ  đầu một lần
+nữa để đảm bảo không sai sót gì xảy ra.
+Phần năm thành quả. Sau tất cả những nỗ
+lực tối ưu kiến trúc của Open Search đến
+Multient, hãy xem cộ máy AI của chúng ta
+đã cải  tiến phiên bản hoàn
+chỉnh hoạt động mượt mà như thế nào
+trong thực tế. Quay lại với Thanh sếp
+đang dục và cô ấy mug lên. Thanh gõ lệnh
+cho tôi giá trị GBS Q4 2024 ngay lập tức
+hệ thống kích hoạt. Đầu tiên là
+Supervisor Agen  nhận được tin
+nhắn. Nó phân tích và xác định ngay đây
+là việc của đội data. Lệnh được chuyển
+thẳng cho SQL Writer Agent.
+SQL Writer Asient bắt đầu làm việc, nó
+không đón mò, nó gọi sang Open Search để
+tra cứu ngữ nghĩa. Nó hiểu GBS chính là
+cột Gross Booking. Nó xác định 
+chính xác Q4 2024 là khoảng thời gian
+nào. Nó tìm đúng bảng flash table
+ chỗ dữ liệu và đọc luôn các
+rules đặc thù của bảng đó. Aent xây dựng
+câu query SQL thực  thi. Hãy
+nhìn kỹ đoạn này. Trước khi chạy nó kiểm
+tra quyền truy cập là RBAC của 
+Thanh. Giả sử có một lỗi cụ pháp nhỏ
+không sao cả với kiến trúc bảng đơn giản
+hóa của chúng ta đã  nói, Asian
+tự đọc lỗi và sửa lại câu lệnh cực
+nhanh. Trong lúc hệ thống cày quốc bên
+dưới bên SL con AI liên tục cập nhật
+trạng thái không phải là một con icon
+loading quay quay mà  thanh
+biết chính giác A đang làm gì ởng bước.
+Và chỉ trong vài giây, giá trị cross
+Booking Q4 2024 là xấp xỉ 44,2 tỷ USD.
+>> 
+>> Không chỉ vậy, con Ai còn gửi kèm một
+link Google Sheet chứa dữ liệu chi tiết
+để cả team có thể nhảy  vào
+phân tích sâu hơn nếu muốn.
+Thanh gõ tiếp một câu cọc lốc. So sánh
+với Q4 2023 mà không cần nói lại so sánh
+ GPS của USNC. Con ai vẫn hiểu,
+nó nhớ toàn bộ ngữ cảnh câu trước, tự
+động viết lại query mới so sánh hai quý,
+đó chính là trải nghiệm hỏi đáp thực sự
+chứ không phải là gia lệnh cho máy móc.
+Và đó là  hành trình mà anh em
+dep tại Uber đã trải qua để tạo nên một
+con AI đã giúp ích rất nhiều cho cả công
+ty  và họ gọi con AI đó là
+Finch. Anh em thấy đấy, từ một ý tưởng
+Take to SQL đơn giản  để ra
+được sản phẩm chạy production tại Uber
+là cả một quá trình cải tiến liên tục.

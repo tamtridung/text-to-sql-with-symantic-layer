@@ -1,0 +1,27 @@
+# Database Configuration
+# PostgreSQL connection settings
+
+# Enable/disable database connection (set to false to use sample data only)
+enabled: ${DB_ENABLED:false}
+
+# Connection parameters
+host: ${DB_HOST:localhost}
+port: ${DB_PORT:5432}
+database: ${DB_NAME:your_database}
+user: ${DB_USER:your_user}
+password: ${DB_PASSWORD}
+
+# Connection pool settings
+pool_size: 5
+max_overflow: 10
+pool_timeout: 30
+pool_recycle: 3600
+
+# Query execution settings
+query_timeout: 30  # seconds
+max_result_rows: 100000
+enable_query_logging: true
+
+# pg_trgm settings for fuzzy matching
+fuzzy_match_threshold: 0.6
+use_trigram_indexes: true

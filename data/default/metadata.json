@@ -1,0 +1,21 @@
+{
+  "name": "default",
+  "schema_version": "1.0.0",
+  "generated_at": "2026-02-03T22:55:28.184874",
+  "seed": 42,
+  "record_counts": {
+    "regions": 10,
+    "customers": 200,
+    "products": 100,
+    "orders": 400,
+    "transactions": 598
+  },
+  "config": {
+    "num_customers": 200,
+    "num_products": 100,
+    "num_orders": 400,
+    "num_regions": 10,
+    "date_range_start": "2024-01-01",
+    "date_range_end": "2025-12-31"
+  }
+}

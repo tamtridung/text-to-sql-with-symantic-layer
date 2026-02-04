@@ -1,0 +1,129 @@
+{
+  "regions": {
+    "USNC": {
+      "type": "filter",
+      "description": "US & Canada region",
+      "column": "region_id",
+      "values": [1, 2],
+      "sql_expression": "region_id IN (1, 2)"
+    },
+    "EMEA": {
+      "type": "filter",
+      "description": "Europe, Middle East & Africa",
+      "column": "region_id",
+      "values": [3, 4, 5],
+      "sql_expression": "region_id IN (3, 4, 5)"
+    },
+    "APAC": {
+      "type": "filter",
+      "description": "Asia Pacific region",
+      "column": "region_id",
+      "values": [6, 7],
+      "sql_expression": "region_id IN (6, 7)"
+    },
+    "LATAM": {
+      "type": "filter",
+      "description": "Latin America",
+      "column": "region_id",
+      "values": [8, 9],
+      "sql_expression": "region_id IN (8, 9)"
+    }
+  },
+  "metrics": {
+    "GBV": {
+      "type": "metric",
+      "description": "Gross Booking Value - total bookings before fees",
+      "column": "gross_booking_value",
+      "aggregation": "SUM",
+      "sql_expression": "SUM(gross_booking_value)"
+    },
+    "revenue": {
+      "type": "metric",
+      "description": "Net revenue after fees and commissions",
+      "column": "net_revenue",
+      "aggregation": "SUM",
+      "sql_expression": "SUM(net_revenue)"
+    },
+    "bookings": {
+      "type": "metric",
+      "description": "Number of bookings",
+      "column": "booking_id",
+      "aggregation": "COUNT",
+      "sql_expression": "COUNT(booking_id)"
+    },
+    "trips": {
+      "type": "metric",
+      "description": "Number of completed trips",
+      "column": "trip_id",
+      "aggregation": "COUNT",
+      "sql_expression": "COUNT(trip_id)"
+    },
+    "average_fare": {
+      "type": "metric",
+      "description": "Average fare per trip",
+      "column": "fare_amount",
+      "aggregation": "AVG",
+      "sql_expression": "AVG(fare_amount)"
+    }
+  },
+  "time_periods": {
+    "Q1": {
+      "type": "time_period",
+      "description": "First quarter (January - March)",
+      "sql_expression": "EXTRACT(QUARTER FROM {date_column}) = 1"
+    },
+    "Q2": {
+      "type": "time_period",
+      "description": "Second quarter (April - June)",
+      "sql_expression": "EXTRACT(QUARTER FROM {date_column}) = 2"
+    },
+    "Q3": {
+      "type": "time_period",
+      "description": "Third quarter (July - September)",
+      "sql_expression": "EXTRACT(QUARTER FROM {date_column}) = 3"
+    },
+    "Q4": {
+      "type": "time_period",
+      "description": "Fourth quarter (October - December)",
+      "sql_expression": "EXTRACT(QUARTER FROM {date_column}) = 4"
+    },
+    "last_quarter": {
+      "type": "time_period",
+      "description": "Previous quarter",
+      "sql_expression": "EXTRACT(QUARTER FROM {date_column}) = EXTRACT(QUARTER FROM CURRENT_DATE - INTERVAL '3 months')"
+    },
+    "YTD": {
+      "type": "time_period",
+      "description": "Year to date",
+      "sql_expression": "EXTRACT(YEAR FROM {date_column}) = EXTRACT(YEAR FROM CURRENT_DATE)"
+    },
+    "last_year": {
+      "type": "time_period",
+      "description": "Previous calendar year",
+      "sql_expression": "EXTRACT(YEAR FROM {date_column}) = EXTRACT(YEAR FROM CURRENT_DATE) - 1"
+    }
+  },
+  "product_types": {
+    "UberX": {
+      "type": "filter",
+      "description": "Standard Uber service",
+      "column": "product_type",
+      "values": ["UberX"],
+      "sql_expression": "product_type = 'UberX'"
+    },
+    "UberPool": {
+      "type": "filter",
+      "description": "Shared ride service",
+      "column": "product_type",
+      "values": ["UberPool"],
+      "sql_expression": "product_type = 'UberPool'"
+    },
+    "UberXL": {
+      "type": "filter",
+      "description": "Larger vehicle service",
+      "column": "product_type",
+      "values": ["UberXL"],
+      "sql_expression": "product_type = 'UberXL'"
+    }
+  }
+}
